@@ -16,7 +16,7 @@
 
     // 데이터 미리 로드
     try {
-      const response = await fetch(BASE_URL + '/static/counties_tax_rates.json');
+      const response = await fetch(BASE_URL + '/static/counties_search_index.json');
       searchData = await response.json();
       
       setupPopularLinks(); // 인기 지역 링크 정확한 주소로 변경
