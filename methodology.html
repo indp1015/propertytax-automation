@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a3d5c'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="mach6lnfa3pBwVHZieOD4_1wwS_s0kobDz9h4xyb7AE" />
+<title>Methodology &amp; Data Sources — US Property Tax Data</title>
+<meta name="description" content="How US Property Tax Data sources and calculates property tax data: Census ACS 5-Year Estimates (B25103, B25077), the effective tax rate formula, update cadence, and limitations.">
+
+<link rel="canonical" href="https://propertytax.dataindp.com/methodology.html">
+<meta property="og:title" content="Methodology &amp; Data Sources — US Property Tax Data">
+<meta property="og:description" content="How US Property Tax Data sources and calculates property tax data: Census ACS 5-Year Estimates (B25103, B25077), the effective tax rate formula, update cadence, and limitations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://propertytax.dataindp.com/methodology.html">
+<meta property="og:site_name" content="US Property Tax Data">
+<meta property="og:image" content="https://propertytax.dataindp.com/static/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "US Property Tax Data",
+  "url": "https://propertytax.dataindp.com",
+  "description": "U.S. property tax data by county: effective tax rates, median tax bills, and homestead exemptions.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "US Property Tax Data",
+    "url": "https://propertytax.dataindp.com"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038"
+     crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RPS0MR3SX5');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 추가 -->
+    <div class="header-top">
+      <a href="/" class="logo">US Property Tax Data</a>
+      <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
+    </div>
+    
+    <nav>
+      <a href="/">Home</a>
+      <a href="/calculator.html">Calculator</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 상단 광고 슬롯 -->
+<div class="container ad-slot ad-top">
+  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+</div>
+
+<main class="container">
+
+
+<article>
+<h1>Methodology &amp; Data Sources</h1>
+
+<p class="lead">
+  US Property Tax Data publishes county-level property tax data built exclusively on
+  public federal sources. This page documents every source, formula, and
+  update cycle so you can evaluate the numbers yourself.
+</p>
+
+<h2>Data Sources</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>Indicator</th><th>Source</th><th>Coverage</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Median property taxes paid</td>
+      <td>U.S. Census Bureau — American Community Survey (ACS) 5-Year Estimates, variable B25103 (Median Real Estate Taxes Paid)</td>
+      <td>All 3134 counties</td>
+    </tr>
+    <tr>
+      <td>Median home value</td>
+      <td>U.S. Census Bureau — ACS 5-Year Estimates, variable B25077 (Median Home Value)</td>
+      <td>County level</td>
+    </tr>
+    <tr>
+      <td>Median household income</td>
+      <td>U.S. Census Bureau — ACS 5-Year Estimates (B19013)</td>
+      <td>County level</td>
+    </tr>
+    <tr>
+      <td>County-level price trends</td>
+      <td>Federal Housing Finance Agency (FHFA) — House Price Index (HPI)</td>
+      <td>County and state level</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Calculation Methods</h2>
+<h3>Effective Tax Rate</h3>
+<p>
+  Effective rate = median property taxes paid (B25103) ÷ median home value
+  (B25077) × 100. This method measures the actual tax burden carried by the
+  typical homeowner in a county, regardless of local millage structures,
+  assessment ratios, or exemptions. It is the standard cross-county
+  comparison metric because it reflects real bills, not nominal rates.
+</p>
+<h3>Estimated Annual Bill</h3>
+<p>
+  The calculator multiplies any home value by the county's effective tax
+  rate. This is an estimate: individual bills depend on the local assessor's
+  valuation of your property, applicable exemptions (homestead, senior,
+  veteran, disability), and any voter-approved special levies.
+</p>
+
+<h2>Update Cadence</h2>
+<p>
+  Data pipeline refreshed 2026-12-20. ACS 5-Year estimates are
+  released annually by the Census Bureau (typically each December, covering
+  the prior five years); FHFA HPI updates quarterly. Every page displays its
+  coverage period explicitly — currently <strong>Data through
+  2024</strong> for Census variables.
+</p>
+
+<h2>Known Limitations</h2>
+<ul>
+  <li>ACS 5-Year estimates are survey-based and carry sampling error, especially in small counties.</li>
+  <li>Median taxes paid reflect the surveyed population, not every parcel; new construction and recent sales may differ.</li>
+  <li>Effective rates smooth over intra-county variation — school districts and municipalities within one county can differ substantially.</li>
+  <li>Exemptions are not modeled at the individual level; use our calculator for a first-order estimate and confirm with your county assessor.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions about the data or a correction request:
+  <a href="mailto:indp1015@gmail.com">indp1015@gmail.com</a>
+</p>
+
+<p class="methodology">
+  <strong>Attribution:</strong> Census data is public domain. This product uses
+  FHFA Data but is neither endorsed nor certified by FHFA.
+</p>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 US Property Tax Data. Data sourced from the U.S. Census Bureau (ACS 5-Year Estimates).</p>
+    <nav>
+      <a href="/about.html">About</a> ·
+      <a href="/methodology.html">Methodology</a> ·
+      <a href="/privacy.html">Privacy Policy</a> ·
+      <a href="/terms.html">Terms</a> ·
+      <a href="/contact.html">Contact</a>
+    </nav>
+
+    <nav class="data-network">
+      <span>More U.S. Data:</span>
+      <a href="https://housing.dataindp.com/">Housing</a> ·
+      <a href="https://mortgage.dataindp.com/">Mortgage</a> ·
+      <a href="https://costofliving.dataindp.com/">Cost of Living</a> ·
+      <a href="https://insurance.dataindp.com/">Insurance Risk</a> ·
+      <a href="https://solar.dataindp.com/">Solar ROI</a>
+    </nav>
+  </div>
+  <p class="disclaimer">
+    Property tax data: U.S. Census Bureau, American Community Survey (ACS) 5-Year Estimates.<br>
+    This site is for informational purposes only and does not constitute tax or legal advice.
+  </p>
+</footer>
+</body>
+</html>

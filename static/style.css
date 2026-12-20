@@ -756,6 +756,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .cross-link-btn {
   display: inline-block;
   padding: 10px 20px;
+  margin: 0 10px 10px 0;
   background: #1a3d5c;
   color: white !important;
   text-decoration: none;
@@ -773,6 +774,23 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   .cross-link-box { padding: 18px 20px; }
   .cross-link-btn { display: block; text-align: center; }
 }
+/* ═════════════════════════════════════════
+   P1: COUNTY LINKS (nearby/similar counties)
+   ═════════════════════════════════════════ */
+.county-links {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.county-links li a {
+  color: #2c5f8a;
+  text-decoration: none;
+  font-weight: 500;
+}
+.county-links li a:hover { text-decoration: underline; }
 /* =========================================
    🆕 Header Layout (Logo + Hub Button)
    ========================================= */
