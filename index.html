@@ -7,6 +7,26 @@
 <meta name="google-site-verification" content="mach6lnfa3pBwVHZieOD4_1wwS_s0kobDz9h4xyb7AE" />
 <title>US Property Tax Data — 2026 Property Tax Rates by County</title>
 <meta name="description" content="Free property tax data for 3,134 U.S. counties. Compare effective tax rates, median property tax bills, and homestead exemptions. Calculate your property tax with our free tool.">
+<link rel="canonical" href="https://propertytax.dataindp.com/">
+<meta property="og:title" content="US Property Tax Data — 2026 Property Tax Rates by County">
+<meta property="og:description" content="Free property tax data for 3,134 U.S. counties. Compare effective tax rates, median property tax bills, and homestead exemptions. Calculate your property tax with our free tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://propertytax.dataindp.com/">
+<meta property="og:site_name" content="US Property Tax Data">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "US Property Tax Data",
+  "url": "https://propertytax.dataindp.com",
+  "description": "U.S. property tax data by county: effective tax rates, median tax bills, and homestead exemptions.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "US Property Tax Data",
+    "url": "https://propertytax.dataindp.com"
+  }
+}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="/static/style.css">
 <!-- Google AdSense -->
@@ -249,12 +269,35 @@
 
 <p class="methodology">
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey
-  (ACS) 5-Year Estimates. Variables: B25103 (Median Real Estate Taxes Paid),
+  (ACS) 2024 5-Year Estimates, collected on 2026-12-20.
+  Variables: B25103 (Median Real Estate Taxes Paid),
   B25077 (Median Home Value). All data is public domain.
 </p>
 <!-- 🆕 전역 BASE_URL 설정 + 공통 검색 스크립트 로드 -->
 <script>window.BASE_URL = "";</script>
 <script src="/static/search.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "U.S. County Effective Property Tax Rate Data (ACS 2024)",
+  "description": "Effective property tax rates — median real estate taxes paid relative to median home value — for 3,100+ U.S. counties from the American Community Survey.",
+  "url": "https://propertytax.dataindp.com/",
+  "creator": {
+    "@type": "Organization",
+    "name": "US Property Tax Data",
+    "url": "https://propertytax.dataindp.com"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "United States"
+  },
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "isAccessibleForFree": true,
+  "keywords": ["property tax", "effective tax rate", "US counties", "ACS"]
+}
+</script>
 
 </main>
 
