@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a3d5c'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="mach6lnfa3pBwVHZieOD4_1wwS_s0kobDz9h4xyb7AE" />
+<title>Property Taxes vs Income: Where the Burden Is Heaviest | US Property Tax Data</title>
+<meta name="description" content="Measuring median property tax bills as a share of median household income shows where the tax burden weighs heaviest.">
+
+<link rel="canonical" href="https://propertytax.dataindp.com/blog/property-taxes-vs-income-burden.html">
+<meta property="og:title" content="Property Taxes vs Income: Where the Burden Is Heaviest | US Property Tax Data">
+<meta property="og:description" content="Measuring median property tax bills as a share of median household income shows where the tax burden weighs heaviest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://propertytax.dataindp.com/blog/property-taxes-vs-income-burden.html">
+<meta property="og:site_name" content="US Property Tax Data">
+<meta property="og:image" content="https://propertytax.dataindp.com/static/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "US Property Tax Data",
+  "url": "https://propertytax.dataindp.com",
+  "description": "U.S. property tax data by county: effective tax rates, median tax bills, and homestead exemptions.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "US Property Tax Data",
+    "url": "https://propertytax.dataindp.com"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038"
+     crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RPS0MR3SX5');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 추가 -->
+    <div class="header-top">
+      <a href="/" class="logo">US Property Tax Data</a>
+      <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
+    </div>
+    
+    <nav>
+      <a href="/">Home</a>
+      <a href="/calculator.html">Calculator</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 상단 광고 슬롯 -->
+<div class="container ad-slot ad-top">
+  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+</div>
+
+<main class="container">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Property Taxes vs Income: Where the Burden Is Heaviest",
+  "description": "Measuring median property tax bills as a share of median household income shows where the tax burden weighs heaviest.",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "inLanguage": "en",
+  "author": {"@type": "Organization", "name": "US Property Tax Data Team"},
+  "publisher": {"@type": "Organization", "name": "US Property Tax Data", "url": "https://propertytax.dataindp.com"},
+  "mainEntityOfPage": "https://propertytax.dataindp.com/blog/property-taxes-vs-income-burden.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://propertytax.dataindp.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://propertytax.dataindp.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "Property Taxes vs Income: Where the Burden Is Heaviest", "item": "https://propertytax.dataindp.com/blog/property-taxes-vs-income-burden.html"}
+  ]
+}
+</script>
+
+<article class="blog-post">
+<p class="breadcrumb">
+  <a href="/">Home</a> ›
+  <a href="/blog/">Blog</a> ›
+  Property Taxes vs Income: Where the Burden Is Heaviest
+</p>
+
+<h1>Property Taxes vs Income: Where the Burden Is Heaviest</h1>
+<p class="post-meta-header">
+  <span class="post-category">Analysis</span>
+  · Published 2026-12-21
+  
+  · 7 min read
+</p>
+
+<div class="post-content">
+  <p class='lead'>Across the United States, the median property‑tax bill represents roughly 2.46 percent of a household’s median income, but the share varies dramatically from state to state. In the nation’s most burdened locales, homeowners pay more than eight percent of their median earnings in property tax, while in the lightest‑taxed counties the figure falls below one percent. This wide spread underscores how local fiscal structures can reshape the cost of homeownership even when the underlying tax rates appear modest.</p>
+
+<h2>How the Burden Is Measured</h2>
+<p>The metric used throughout this analysis is the median property‑tax bill expressed as a percentage of the median household income for each county. By anchoring the tax bill to median income, the measure captures the relative weight of the tax on a typical household rather than the raw dollar amount of the levy. A higher percentage indicates that, on average, a median‑income family must allocate a larger slice of its earnings to cover its property‑tax obligation.</p>
+
+<h2>The Heaviest‑Burden States</h2>
+<p>Ten states stand out for having the highest median tax‑to‑income ratios. Together they account for 403 of the 3,129 counties in the dataset, illustrating that the heaviest burdens are concentrated in a relatively small geographic footprint.</p>
+
+<table class='data-table'>
+  <thead>
+    <tr><th>State</th><th>Median Tax‑to‑Income Ratio</th><th>Counties Represented</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>New Jersey</td><td>8.01 %</td><td>21</td></tr>
+    <tr><td>Connecticut</td><td>6.91 %</td><td>9</td></tr>
+    <tr><td>New Hampshire</td><td>6.74 %</td><td>10</td></tr>
+    <tr><td>Vermont</td><td>6.15 %</td><td>14</td></tr>
+    <tr><td>Massachusetts</td><td>5.64 %</td><td>14</td></tr>
+    <tr><td>New York</td><td>5.56 %</td><td>62</td></tr>
+    <tr><td>Rhode Island</td><td>5.25 %</td><td>5</td></tr>
+    <tr><td>California</td><td>4.25 %</td><td>56</td></tr>
+    <tr><td>Wisconsin</td><td>4.06 %</td><td>72</td></tr>
+    <tr><td>Washington</td><td>3.90 %</td><td>39</td></tr>
+  </tbody>
+</table>
+
+<h3>New Jersey: The Outlier at the Top</h3>
+<p>New Jersey’s median tax‑to‑income ratio of 8.01 percent is the highest in the nation, more than three times the national median. In the 21 counties represented, a median‑income household must devote roughly one‑twelfth of its earnings to property tax. This figure eclipses the next‑closest state, Connecticut, by 1.10 percentage points.</p>
+
+<h3>New England’s Concentration</h3>
+<p>Four of the top five states—Connecticut, New Hampshire, Vermont, and Massachusetts—are clustered in New England. Their ratios range from 6.15 percent (Vermont) to 6.91 percent (Connecticut). Even the smallest New England entry, Rhode Island, sits above 5 percent. The regional pattern suggests that, within the confines of the data, New England counties tend to levy property taxes that consume a larger share of median income than most other parts of the country.</p>
+
+<h3>The Role of Population‑Dense States</h3>
+<p>New York, California, and Washington each exceed 3.9 percent, with New York at 5.56 percent and California at 4.25 percent. These states host large metropolitan areas where property values are high, yet the median‑income ratios remain well above the national median. Wisconsin, with 4.06 percent across 72 counties, demonstrates that a relatively high burden can also appear in the Upper Midwest, not just on the coasts.</p>
+
+<h3>County Counts and Geographic Spread</h3>
+<p>The number of counties contributing to each state’s median varies widely. New York’s 62 counties provide a broad cross‑section of the state, while Rhode Island’s five counties represent the entire state. Conversely, Wisconsin’s 72 counties cover a substantial portion of the state’s land area, reinforcing that the heavier burden is not limited to a handful of outliers but is a pervasive feature across many jurisdictions.</p>
+
+<h2>The Lightest‑Burden States</h2>
+<p>At the opposite end of the spectrum, five states exhibit median tax‑to‑income ratios below 1.6 percent. These 343 counties together illustrate how modest the property‑tax share can be for a typical household.</p>
+
+<table class='data-table'>
+  <thead>
+    <tr><th>State</th><th>Median Tax‑to‑Income Ratio</th><th>Counties Represented</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Alabama</td><td>0.92 %</td><td>67</td></tr>
+    <tr><td>Louisiana</td><td>1.11 %</td><td>64</td></tr>
+    <tr><td>West Virginia</td><td>1.23 %</td><td>55</td></tr>
+    <tr><td>Arkansas</td><td>1.31 %</td><td>75</td></tr>
+    <tr><td>Oklahoma</td><td>1.53 %</td><td>77</td></tr>
+  </tbody>
+</table>
+
+<h3>Alabama: The Lightest Burden</h3>
+<p>Alabama’s median ratio of 0.92 percent is the lowest among all states in the dataset. In 67 counties, a median‑income household spends less than one percent of its earnings on property tax, a stark contrast to New Jersey’s eight‑percent figure. This suggests that, on average, Alabama homeowners face a tax environment that is roughly one‑eighth as burdensome as the national median.</p>
+
+<h3>Southern and Mid‑South Trends</h3>
+<p>Louisiana (1.11 %), West Virginia (1.23 %), Arkansas (1.31 %), and Oklahoma (1.53 %) all fall below the national median of 2.46 percent. The clustering of these states in the South and the Appalachian region points to a regional pattern where property‑tax bills represent a smaller slice of median income.</p>
+
+<h3>County Representation</h3>
+<p>Each of the lightest‑burden states contributes a substantial number of counties—ranging from 55 in West Virginia to 77 in Oklahoma—indicating that the low ratios are not isolated to a few jurisdictions but are broadly distributed across each state’s tax landscape.</p>
+
+<h2>What Drives the Differences</h2>
+<p>The observed disparities can be linked to three interrelated factors that are evident in the data: the underlying property‑tax rates, the average assessed property values, and the level of median household income.</p>
+
+<ul>
+  <li><strong>Tax‑Rate Intensity.</strong> States with higher median ratios—such as New Jersey (8.01 %) and Connecticut (6.91 %)—likely apply higher nominal tax rates or assess a larger portion of property value, because the same income base yields a larger tax bill.</li>
+  <li><strong>Property‑Value Context.</strong> In states where property values are high relative to income (e.g., New York, California), even a modest rate can translate into a sizable tax‑to‑income share. Conversely, in states like Alabama where property values are lower, the same rate would generate a smaller share of income.</li>
+  <li><strong>Median Income Levels.</strong> A higher median household income can dilute the tax‑to‑income ratio if the tax bill does not rise proportionally. For example, New Jersey’s high ratio suggests that either the tax bill is large relative to income, or that median incomes are not high enough to offset the bill’s size. In Alabama, the low ratio may reflect both lower tax bills and lower median incomes, but the former appears to dominate given the sub‑one‑percent figure.</li>
+</ul>
+
+<p>Because the metric is a ratio, any shift in either the numerator (tax bill) or the denominator (median income) will affect the outcome. The data therefore imply that the heaviest‑burden states combine relatively high tax bills with median incomes that are insufficient to keep the percentage low, while the lightest‑burden states either keep tax bills modest, enjoy higher relative incomes, or both.</p>
+
+<h2>The Bottom Line</h2>
+<p>Across the United States, the median property‑tax burden sits at 2.46 percent of median household income, but the reality for homeowners diverges sharply depending on where they live. In the ten heaviest‑burden states—anchored by New Jersey’s 8.01 percent—property taxes consume a sizable share of earnings, often exceeding five percent and sometimes approaching one‑tenth. By contrast, the five lightest‑burden states keep the share below 1.6 percent, with Alabama’s median at just 0.92 percent.</p>
+
+<p>These contrasts arise from the interplay of tax rates, property values, and income levels that vary markedly across regions. While the national median offers a useful benchmark, the county‑level data reveal that the tax‑to‑income burden can be more than eight times higher—or less than one‑third—as the average figure, depending on local fiscal dynamics. Understanding where a county falls within this spectrum provides a clearer picture of the true cost of homeownership beyond headline tax rates.</p>
+</div>
+
+<hr>
+
+<div class="related-links">
+  <h3>Explore Related Data</h3>
+  <ul>
+    <li><a href="/">U.S. Housing Market Overview</a></li>
+    <li><a href="/rankings/most-expensive-counties.html">100 Most Expensive Counties</a></li>
+    <li><a href="/rankings/best-price-to-rent.html">Best Price-to-Rent Ratios</a></li>
+    <li><a href="/states/california.html">California Housing Market</a></li>
+  </ul>
+</div>
+
+<p class="methodology">
+  <strong>Disclaimer:</strong> This article is for informational purposes only
+  and does not constitute financial, investment, or real estate advice. Data
+  referenced is sourced from the U.S. Census Bureau (ACS) and the FHFA. This
+  product uses FHFA Data but is neither endorsed nor certified by FHFA.
+</p>
+
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 US Property Tax Data. Data sourced from the U.S. Census Bureau (ACS 5-Year Estimates).</p>
+    <nav>
+      <a href="/about.html">About</a> ·
+      <a href="/methodology.html">Methodology</a> ·
+      <a href="/privacy.html">Privacy Policy</a> ·
+      <a href="/terms.html">Terms</a> ·
+      <a href="/contact.html">Contact</a>
+    </nav>
+
+    <nav class="data-network">
+      <span>More U.S. Data:</span>
+      <a href="https://housing.dataindp.com/">Housing</a> ·
+      <a href="https://mortgage.dataindp.com/">Mortgage</a> ·
+      <a href="https://costofliving.dataindp.com/">Cost of Living</a> ·
+      <a href="https://insurance.dataindp.com/">Insurance Risk</a> ·
+      <a href="https://solar.dataindp.com/">Solar ROI</a>
+    </nav>
+  </div>
+  <p class="disclaimer">
+    Property tax data: U.S. Census Bureau, American Community Survey (ACS) 5-Year Estimates.<br>
+    This site is for informational purposes only and does not constitute tax or legal advice.
+  </p>
+</footer>
+</body>
+</html>
