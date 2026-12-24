@@ -1,30 +1,30 @@
 /**
- * DataInDP - 공통 검색 스크립트 (자동완성 + 인기지역 매핑 추가)
+ * DataInDP - common search script (autocomplete + popular region mapping)
  */
 (function () {
   'use strict';
 
   const BASE_URL = window.BASE_URL || '';
-  let searchData = []; // JSON 데이터를 메모리에 캐싱
+  let searchData = []; // Cache JSON data in memory
 
   // ─────────────────────────────────────────────
-  // 1. 초기화 (JSON 데이터 로드 및 이벤트 바인딩)
+  // 1. Initialization (JSON data load and event binding)
   // ─────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', async function () {
     const input = document.getElementById('searchInput');
     if (!input) return;
 
-    // 데이터 미리 로드
+    // Preload data
     try {
       const response = await fetch(BASE_URL + '/static/counties_search_index.json');
       searchData = await response.json();
       
-      setupPopularLinks(); // 인기 지역 링크 정확한 주소로 변경
+      setupPopularLinks(); // Rewrite popular region links to exact addresses
     } catch (err) {
       console.error('Failed to load search data:', err);
     }
 
-    // 엔터키 이벤트
+    // Enter key event
     input.addEventListener('keypress', function (e) {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -32,7 +32,7 @@
       }
     });
 
-    // 🆕 입력할 때마다 자동완성 실행
+    // 🆕 Run autocomplete on every input
     input.addEventListener('input', function () {
       const query = this.value.trim().toLowerCase();
       const suggestionsBox = document.getElementById('searchSuggestions');
@@ -42,7 +42,7 @@
         return;
       }
 
-      // 카운티명 또는 주명으로 필터링 (최대 10개)
+      // Filter by county or state name (max 10)
       const matches = searchData.filter(item => 
         item.county.toLowerCase().includes(query) || 
         item.state.toLowerCase().includes(query)
@@ -60,7 +60,7 @@
       }
     });
 
-    // 🆕 추천 목록 클릭 이벤트 (이벤트 위임)
+    // 🆕 Recommendation list click event (event delegation)
     document.getElementById('searchSuggestions').addEventListener('click', function(e) {
       const item = e.target.closest('.suggestion-item');
       if (item) {
@@ -69,7 +69,7 @@
       }
     });
 
-    // 🆕 바깥 영역 클릭 시 드롭다운 닫기
+    // 🆕 Close dropdown when clicking outside
     document.addEventListener('click', function(e) {
       const box = document.getElementById('searchSuggestions');
       if (box && !e.target.closest('.search-box')) {
@@ -79,10 +79,10 @@
   });
 
   // ─────────────────────────────────────────────
-  // 2. 인기 지역 링크 자동 매핑 (404 방지)
+  // 2. Auto-map popular region links (prevent 404)
   // ─────────────────────────────────────────────
   function setupPopularLinks() {
-    // 도시명과 실제 카운티명 매핑 (Houston은 Harris County에 있음)
+    // Map city names to actual county names (Houston is in Harris County)
     const popularMap = {
       'pop-la': { county: 'los angeles', state: 'california' },
       'pop-houston': { county: 'harris', state: 'texas' },
@@ -95,7 +95,7 @@
       const el = document.getElementById(id);
       if (!el) return;
 
-      // JSON 데이터에서 정확한 slug 찾기 (county 이름과 state 이름이 포함된 것)
+      // Find the exact slug from JSON data (the one containing both county and state names)
       const found = searchData.find(item => 
         item.county.toLowerCase().includes(target.county) && 
         item.state.toLowerCase().includes(target.state)
@@ -105,13 +105,13 @@
         el.href = BASE_URL + '/counties/' + found.slug + '.html';
       } else {
         console.warn(`Popular link not found: ${id}`);
-        el.style.display = 'none'; // 매핑 실패 시 링크 숨김
+        el.style.display = 'none'; // Hide the link if mapping fails
       }
     });
   }
 
   // ─────────────────────────────────────────────
-  // 3. 검색 실행 (Find 버튼 / 엔터)
+  // 3. Perform search (Find button / Enter)
   // ─────────────────────────────────────────────
   function performSearch() {
     const input = document.getElementById('searchInput');
@@ -121,7 +121,7 @@
     if (!query) return;
 
     if (searchData.length === 0) {
-      alert('검색 데이터를 아직 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
+      alert('Search data has not been loaded yet. Please try again shortly.');
       return;
     }
 
@@ -139,12 +139,12 @@
     if (result) {
       window.location.href = BASE_URL + '/counties/' + result.slug + '.html';
     } else {
-      alert('해당 지역을 찾을 수 없습니다.\n카운티 이름이나 주 이름을 정확히 입력해주세요.');
+      alert('Location not found.\nPlease enter the county name or state name exactly.');
     }
   }
 
   // ─────────────────────────────────────────────
-  // 4. 내 위치 찾기
+  // 4. Find my location
   // ─────────────────────────────────────────────
   function useMyLocation() {
     const btn = document.getElementById('locationBtn');
@@ -160,7 +160,7 @@
     };
 
     if (!navigator.geolocation) {
-      alert('이 브라우저는 위치 정보를 지원하지 않습니다.');
+      alert('This browser does not support location services.');
       restore();
       return;
     }
@@ -190,25 +190,25 @@
 
             window.location.href = BASE_URL + '/counties/' + slug + '.html';
           } else {
-            alert('위치를 카운티로 변환할 수 없습니다. 검색창을 이용해주세요.');
+            alert('Unable to convert the location to a county. Please use the search box.');
             restore();
           }
         } catch (err) {
           console.error('Geocoding error:', err);
-          alert('위치 정보를 가져오는 중 오류가 발생했습니다.');
+          alert('An error occurred while retrieving location information.');
           restore();
         }
       },
       (error) => {
         console.warn('Geolocation error:', error);
-        alert('위치 정보를 가져올 수 없습니다. 브라우저 권한을 확인해주세요.');
+        alert('Unable to retrieve location information. Please check browser permissions.');
         restore();
       },
       { timeout: 10000, maximumAge: 600000 }
     );
   }
 
-  // onclick 속성에서 호출할 수 있도록 전역 노출
+  // Expose globally so it can be called from the onclick attribute
   window.performSearch = performSearch;
   window.useMyLocation = useMyLocation;
 })();

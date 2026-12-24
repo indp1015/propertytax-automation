@@ -165,7 +165,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   .chart-wrapper { height: 280px; }
   .chart-container { padding: 15px; }
 }
-/* ── FHFA 섹션 ── */
+/* ── FHFA Section ── */
 .fhfa-section {
   margin-top: 2rem;
   border-top: 2px dashed #e0e0e0;
@@ -302,7 +302,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 @media (min-width: 700px) {
   .post-grid { grid-template-columns: 1fr 1fr; }
 }
-/* ── About 페이지 전용 ── */
+/* ── About Page only ── */
 .static-page h3 {
   margin-top: 1.8rem;
   margin-bottom: 0.6rem;
@@ -448,7 +448,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .zip-page .key-stats .stat-value.up   { color: #c0392b; }
 .zip-page .key-stats .stat-value.down { color: #27ae60; }
 
-/* 카운티 페이지 Sub-Market 테이블 ZIP 링크 */
+/* ZIP links in the county page Sub-Market table */
 .zip-section .data-table a {
   color: #1a3d5c;
   text-decoration: none;
@@ -459,7 +459,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   border-bottom-color: #27ae60;
 }
 
-/* ZIP 페이지의 up/down 스타일 */
+/* up/down styles on the ZIP page */
 .key-stats .stat-value.up   { color: #c0392b; }
 .key-stats .stat-value.down { color: #27ae60; }
 .up   { color: #c0392b; font-weight: 600; }
@@ -653,7 +653,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   margin-bottom: 1.2em;
 }
 
-/* 금리 카드 그리드 */
+/* Rate card grid */
 .rate-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -723,7 +723,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   font-size: 0.95em;
 }
 
-/* 안내문 */
+/* Notice */
 .notice {
   background: #fff9e6;
   border-left: 4px solid #f39c12;
@@ -795,25 +795,25 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
    🆕 Header Layout (Logo + Hub Button)
    ========================================= */
 
-/* 모바일 기본 레이아웃 */
+/* Mobile base layout */
 .header-top {
   display: flex;
-  justify-content: space-between; /* 로고는 왼쪽, 버튼은 오른쪽 끝 */
+  justify-content: space-between; /* logo on the left, button at the far right */
   align-items: center;
-  width: 100%; /* 모바일에서 한 줄을 꽉 채움 */
-  margin-bottom: 10px; /* 서브메뉴와의 간격 */
+  width: 100%; /* fill the full width on mobile */
+  margin-bottom: 10px; /* spacing from the submenu */
 }
 
-/* 허브 버튼 스타일 */
+/* Hub button styles */
 .hub-btn {
-  background-color: #e67e22; /* 눈에 띄는 주황색 */
+  background-color: #e67e22; /* eye-catching orange */
   color: white !important;
   padding: 6px 12px;
   border-radius: 20px;
   font-weight: bold;
   font-size: 0.85em;
   text-decoration: none !important;
-  white-space: nowrap; /* 텍스트 줄바꿈 방지 */
+  white-space: nowrap; /* prevent text wrapping */
   transition: background-color 0.2s;
 }
 
@@ -821,12 +821,12 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   background-color: #d35400;
 }
 
-/* 데스크톱(넓은 화면) 레이아웃 */
+/* Desktop (wide screen) layout */
 @media (min-width: 768px) {
   .header-top {
-    width: auto; /* 데스크톱에서는 내용물 크기만큼만 차지 */
+    width: auto; /* on desktop only take up the content width */
     margin-bottom: 0;
-    gap: 30px; /* 로고와 버튼 사이 간격 */
+    gap: 30px; /* spacing between logo and button */
   }
   
   .site-header .container {
@@ -841,7 +841,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 #insuranceLink:hover {
   text-decoration: underline;
 }
-/* 🆕 검색 위젯 스타일 */
+/* 🆕 Search widget styles */
 .search-widget {
   background: #f9fbfd;
   border: 1px solid #e0e8f0;
@@ -902,13 +902,13 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   border-radius: 20px;
   font-size: 0.9em;
 }
-/* 🆕 자동완성 드롭다운 스타일 */
+/* 🆕 Autocomplete dropdown styles */
 .suggestions-box {
-  display: none; /* 기본적으로 숨김 */
+  display: none; /* hidden by default */
   position: absolute;
   top: 100%;
   left: 0;
-  right: 80px; /* Find 버튼 영역 제외 */
+  right: 80px; /* exclude the Find button area */
   background: white;
   border: 1px solid #e0e8f0;
   border-top: none;
@@ -936,10 +936,10 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .suggestion-item strong {
   color: #1a3d5c;
 }
-/* 🆕 주(State) 분석 인사이트 박스 */
+/* 🆕 State analysis insight box */
 .state-analysis-box {
-  background: #fdfaf6; /* 은은한 베이지색 배경 */
-  border-left: 5px solid #d35400; /* 강조를 위한 오렌지색 라인 */
+  background: #fdfaf6; /* soft beige background */
+  border-left: 5px solid #d35400; /* orange accent line for emphasis */
   padding: 25px 30px;
   margin: 35px 0;
   border-radius: 8px;

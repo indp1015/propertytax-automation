@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 추가 -->
+    <!-- 🆕 Added wrapper for the logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Property Tax Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -63,9 +63,9 @@
   </div>
 </header>
 
-<!-- 상단 광고 슬롯 -->
+<!-- Top ad slot -->
 <div class="container ad-slot ad-top">
-  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+  <!-- AdSense ad code insertion point (after approval) -->
 </div>
 
 <main class="container">
@@ -78,14 +78,14 @@
   <strong>3134</strong> U.S. counties. See median property tax
   bills, effective tax rates, and how your county ranks nationally.
 </p>
-<!-- 🆕 검색창 섹션 시작 -->
+<!-- 🆕 Search widget section start -->
 <div class="search-widget">
   <h2 style="border:none; margin-top: 0; font-size: 1.2em;">🔍 Find Property Tax Rates for Your Area</h2>
   
-  <!-- position: relative 추가 (드롭다운 위치 기준점) -->
+  <!-- position: relative added (dropdown positioning anchor) -->
   <div class="search-box" style="position: relative;">
     <input type="text" id="searchInput" placeholder="Enter ZIP, county, or state (e.g., 90210, Los Angeles, CA)" autocomplete="off">
-    <!-- 🆕 자동완성 드롭다운 컨테이너 -->
+    <!-- 🆕 Autocomplete dropdown container -->
     <div id="searchSuggestions" class="suggestions-box"></div>
     <button id="searchBtn" onclick="performSearch()">Find</button>
   </div>
@@ -94,7 +94,7 @@
     <a href="#" onclick="useMyLocation(); return false;" id="locationBtn">📍 Use my location</a>
     <span class="popular-links">
       Popular: 
-      <!-- 🆕 ID 부여 및 href="#"로 변경 (JS가 나중에 정확한 주소로 변경해줌) -->
+      <!-- 🆕 IDs assigned and href="#" changed (JS will update the exact URLs later) -->
       <a href="#" id="pop-la">Los Angeles</a> · 
       <a href="#" id="pop-houston">Houston</a> · 
       <a href="#" id="pop-chicago">Chicago</a> · 
@@ -102,7 +102,7 @@
     </span>
   </div>
 </div>
-<!-- 🆕 검색창 섹션 끝 -->
+<!-- 🆕 Search widget section end -->
 
 <div class="key-stats">
   <div class="stat">
@@ -272,11 +272,11 @@
 
 <p class="methodology">
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey
-  (ACS) 2024 5-Year Estimates, collected on 2026-12-23.
+  (ACS) 2024 5-Year Estimates, collected on 2026-12-24.
   Variables: B25103 (Median Real Estate Taxes Paid),
   B25077 (Median Home Value). All data is public domain.
 </p>
-<!-- 🆕 전역 BASE_URL 설정 + 공통 검색 스크립트 로드 -->
+<!-- 🆕 Global BASE_URL setup + shared search script load -->
 <script>window.BASE_URL = "";</script>
 <script src="/static/search.js"></script>
 

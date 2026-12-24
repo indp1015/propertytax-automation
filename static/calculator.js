@@ -10,25 +10,25 @@
   let nationalAvgRate = 1.10;
   let stateAvgRates = {};
 
-  // 카운티 데이터 로드
+  // Load county data
   fetch('/static/counties_tax_rates.json')
     .then(r => r.json())
     .then(data => {
       countyData = data.counties;
       stateAvgRates = data.state_avg_rates || {};
       nationalAvgRate = data.national_avg_rate || 1.10;
-      // 🆕 insurance base URL 저장 (역방향 링크용)
+      // 🆕 Store insurance base URL (for reverse links)
       window.__insuranceBaseUrl = data.insurance_base_url || 'https://insurance.dataindp.com';
       buildStateMap();
       populateStateSelect();
-      // 국민 평균 표시
+      // Display national average
       const el = document.getElementById('nationalAvg');
       if (el) el.textContent = nationalAvgRate.toFixed(2) + '%';
 
       applyUrlParams();
       calculate();
     })
-    .catch(err => console.error('데이터 로드 실패:', err));
+    .catch(err => console.error('Data load failed:', err));
 
   function buildStateMap() {
     for (const [fips, info] of Object.entries(countyData)) {
@@ -82,9 +82,9 @@
     }
   }
 
-  // 🆕 URL 파라미터 적용 (?state=VA&county=51065&price=400000)
-  // ⚠️ 데이터의 state는 'Virginia' 같은 전체 이름. URL은 'VA' 약자.
-  //    → FIPS 우선, 없으면 약자→전체 이름 매핑으로 폴백.
+  // 🆕 Apply URL parameters (?state=VA&county=51065&price=400000)
+  // ⚠️ In the data, state is the full name like 'Virginia'. URL uses 'VA' abbreviation.
+  //    → Prioritize FIPS, fall back to abbrev→full name mapping if not found.
   const STATE_ABBR_TO_NAME = {
     'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'California',
     'CO':'Colorado','CT':'Connecticut','DE':'Delaware','FL':'Florida','GA':'Georgia',
@@ -178,7 +178,7 @@
     updateInsuranceLink();
   }
 
-  // 🆕 insurance 역방향 링크 생성/노출
+  // 🆕 Generate/display insurance reverse link
   function updateInsuranceLink() {
     const box  = document.getElementById('insuranceLinkBox');
     const link = document.getElementById('insuranceLink');
