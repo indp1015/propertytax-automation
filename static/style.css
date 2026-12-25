@@ -966,3 +966,32 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   border-top: 1px dashed #ddd;
   padding-top: 10px;
 }
+/* P1-4: "Data as of" freshness badge in the footer */
+.data-as-of {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: rgba(39, 174, 96, 0.2);
+  color: #a8e6c3;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+/* P1-5: dataset download block on the About page */
+.dataset-download {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: #1a3d5c;
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dataset-download:hover {
+  background: #2c5f8a;
+}
+.dataset-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #666;
+}
